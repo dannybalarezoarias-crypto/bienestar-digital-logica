@@ -141,8 +141,13 @@ tabla([["Archivo", "Capa", "Contenido"],
        ["pruebas.py", "Pruebas", "20 comprobaciones automáticas de la lógica"]],
       [2.6, 3, 10.9])
 t("5.2 Estructuras lógicas aplicadas", H2)
-t("<b>Condicionales.</b> La clasificación del día depende del ocio digital: hasta 240 minutos es "
-  "<i>Saludable</i>, hasta 360 es <i>Atención</i> y más es <i>Excesivo</i>.")
+t("<b>Condicionales (estructuras de decisión).</b> Cada decisión evalúa una expresión booleana con "
+  "<i>operadores relacionales</i> (<font face='Courier'>&lt;=</font>, <font face='Courier'>&gt;</font>, "
+  "<font face='Courier'>==</font>) y elige entre dos caminos, igual que el símbolo <i>selection</i> del "
+  "diagrama de flujo. La clasificación del día depende del ocio digital: hasta 240 minutos es "
+  "<i>Saludable</i>, hasta 360 es <i>Atención</i> y más es <i>Excesivo</i>. El operador lógico "
+  "<font face='Courier'>not</font> aparece en la validación (<font face='Courier'>not texto.isdigit()</font>) "
+  "y al separar el uso productivo del ocio.")
 codigo('''
 def nivel(minutos_ocio):
     if minutos_ocio <= META_DIARIA:
@@ -151,10 +156,11 @@ def nivel(minutos_ocio):
         return "Atención"
     return "Excesivo"
 ''')
-t("<b>Repetitivas.</b> El menú principal es un bucle <font face='Courier'>while True</font> que termina "
-  "con <font face='Courier'>break</font>. La función <font face='Courier'>pedir()</font> usa otro bucle "
+t("<b>Repetitivas (bucles).</b> El menú principal es un bucle <font face='Courier'>while</font>, que "
+  "comprueba su condición al inicio, y termina con el alterador <font face='Courier'>break</font> cuando el "
+  "usuario elige salir. La función <font face='Courier'>pedir()</font> usa otro bucle "
   "para repetir la pregunta mientras el dato no sea válido, y los totales se calculan recorriendo la "
-  "lista de registros con <font face='Courier'>for</font>.")
+  "lista de registros con <font face='Courier'>for</font>, que repite el cuerpo una vez por cada elemento.")
 codigo('''
 def pedir(mensaje, validador):
     while True:
@@ -163,16 +169,20 @@ def pedir(mensaje, validador):
             return valor
         print("  ✗", error)
 ''')
-t("<b>Estructuras de datos.</b> Una <i>tupla</i> guarda las categorías (no cambian mientras el programa "
-  "corre); una <i>lista</i> guarda los registros ordenados por fecha; cada registro es un "
-  "<i>diccionario</i> con la fecha y otro diccionario de minutos por categoría.")
+t("<b>Estructuras de datos.</b> Una <i>tupla</i> guarda las categorías: es inmutable, así que nadie puede "
+  "agregar ni borrar categorías mientras el programa corre. Una <i>lista</i>, que sí es mutable, guarda los "
+  "registros y crece con <font face='Courier'>append</font> al registrar un día nuevo. Cada registro es un "
+  "<i>diccionario</i> cuyos elementos se identifican por una <i>key</i> (la fecha y los minutos por "
+  "categoría).")
 codigo('''
 CATEGORIAS = ("Redes sociales", "Videos y streaming", "Juegos",
               "Estudio y trabajo", "Mensajería", "Otros")
 registro = {"fecha": "2026-12-01",
             "minutos": {"Redes sociales": 120, "Juegos": 80, ...}}
 ''')
-t("<b>Funciones.</b> Cada regla es una función pequeña con una sola responsabilidad "
+t("<b>Funciones.</b> Cada regla se define una vez y se invoca las veces que haga falta, lo que reutiliza el "
+  "código. Tienen parámetros, y alguno con valor por defecto, como "
+  "<font face='Courier'>ultimos_dias(registros, cantidad=7)</font>. Cada una es pequeña y con una sola responsabilidad "
   "(<font face='Courier'>validar_minutos</font>, <font face='Courier'>total_dia</font>, "
   "<font face='Courier'>ocio_dia</font>, <font face='Courier'>resumen</font>, "
   "<font face='Courier'>tendencia</font>, <font face='Courier'>recomendaciones</font>), lo que permite "
@@ -222,12 +232,13 @@ tabla([["Contenido", "Dónde aparece en el proyecto"],
        ["Manejo de datos", "Entradas del usuario convertidas y validadas (enteros, fechas), guardado y lectura "
                            "en JSON"],
        ["Algoritmos y diagramas de flujo", "Diagrama de flujo en RAPTOR y casos de uso previos al código"],
-       ["Estructuras condicionales", "<font face='Courier'>nivel()</font>, validaciones y menú con "
-                                    "<font face='Courier'>if/elif</font>"],
-       ["Estructuras repetitivas", "Menú con <font face='Courier'>while</font>, reintento de entradas y "
-                                  "recorridos con <font face='Courier'>for</font>"],
-       ["Tuplas, listas y diccionarios", "Categorías (tupla), registros (lista) y minutos (diccionario)"],
-       ["Funciones", "Reglas separadas en funciones pequeñas y reutilizables"],
+       ["Estructuras de decisión y operadores", "<font face='Courier'>nivel()</font>, validaciones y menú con "
+                                    "<font face='Courier'>if/elif</font>, operadores relacionales y <font face='Courier'>not</font>"],
+       ["Bucles y alteradores", "Menú con <font face='Courier'>while</font> y <font face='Courier'>break</font>, "
+                            "reintento de entradas y recorridos con <font face='Courier'>for</font>"],
+       ["Tuplas, listas y diccionarios", "Categorías (tupla inmutable), registros (lista mutable con "
+                                        "<font face='Courier'>append</font>) y minutos (diccionario por key)"],
+       ["Funciones y parámetros", "Reglas en funciones reutilizables, con parámetros y valor por defecto"],
        ["Organización y herramientas", "Tres capas, pruebas automáticas, Python y control de versiones "
                                        "en GitHub"]], [5, 11.5])
 
