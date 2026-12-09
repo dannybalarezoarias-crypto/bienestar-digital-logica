@@ -97,16 +97,17 @@ t("<b>Alcance:</b> el sistema es personal y local. Funciona por consola, guarda 
 
 # ---------- 3 Planificación ----------
 t("3. Planificación", H1)
-t("El proyecto se organizó en ocho semanas alineadas con las unidades de la asignatura.", N)
-tabla([["Semanas", "Tema de la asignatura", "Avance del proyecto"],
-       ["1–2", "Fundamentos y algoritmos", "Definir el problema, el alcance y los casos de uso"],
-       ["3–4", "Estructuras condicionales", "Reglas de validación y de clasificación del uso (saludable, "
-                                              "atención, excesivo)"],
-       ["5–6", "Estructuras repetitivas", "Menú principal con bucle, recorrido de registros y cálculo de "
-                                          "totales"],
-       ["7–8", "Estructuras de datos y funciones", "Tuplas, listas y diccionarios; organización en tres "
-                                                    "capas; pruebas, documento, presentación y video"]],
-      [2, 5.2, 9.3])
+t("El proyecto se organizó en ocho semanas, siguiendo los temas de cada semana del curso.", N)
+tabla([["Semana", "Tema de la asignatura", "Avance del proyecto"],
+       ["1", "Introducción a la resolución de problemas", "Identificar el problema (uso excesivo de pantallas) y definir el alcance"],
+       ["2", "Entorno de programación", "Preparar Python y el repositorio de GitHub"],
+       ["3", "Manejo de datos", "Definir los datos: categorías, minutos y fechas; validación de entradas"],
+       ["4", "Algoritmos y diagramas de flujo", "Casos de uso, arquitectura y diagrama de flujo en RAPTOR"],
+       ["5", "Condicionales", "Clasificación del día (saludable, atención, excesivo) y validaciones"],
+       ["6", "Bucles", "Menú principal, reintento de entradas y recorrido de registros"],
+       ["7", "Estructura de datos", "Tupla de categorías, lista de registros y diccionarios; guardado en JSON"],
+       ["8", "Integración del proyecto", "Funciones y capas, pruebas, documento, presentación y video"]],
+      [1.9, 5.2, 9.4])
 
 # ---------- 4 Diseño ----------
 t("4. Diseño del sistema", H1)
@@ -116,8 +117,7 @@ t("El único actor es el usuario. Los casos de uso son registrar un día (que in
 figura(os.path.join(RAIZ, "diagramas", "casos_de_uso.png"), 11.5,
        "Figura 1. Diagrama de casos de uso (elaboración propia).")
 t("4.2 Arquitectura", H2)
-t("Se usa una arquitectura de tres capas, la misma idea de diseño trabajada en el Aprendizaje "
-  "Autónomo 1. La capa de presentación solo muestra y pide datos; la de lógica contiene las reglas y "
+t("Se usa una arquitectura de tres capas, una división habitual para separar responsabilidades. La capa de presentación solo muestra y pide datos; la de lógica contiene las reglas y "
   "no usa <font face='Courier'>print</font> ni <font face='Courier'>input</font>; la de datos guarda y "
   "carga. Cada capa solo se comunica con la contigua.")
 figura(os.path.join(RAIZ, "diagramas", "arquitectura.png"), 10.5,
@@ -126,7 +126,8 @@ t("4.3 Diagrama de flujo (RAPTOR)", H2)
 t("El flujo del programa principal se diseñó en RAPTOR antes de programarlo. El bucle repite el menú "
   "hasta que el usuario elige la opción 5; dentro, una cadena de decisiones lleva a cada función.")
 figura(os.path.join(RAIZ, "diagramas", "flujo_raptor.jpg"), 13,
-       "Figura 3. Diagrama de flujo del programa principal en RAPTOR (archivo Bienestar_Digital_flujo.rap).")
+       "Figura 3. Diagrama de flujo simplificado del programa principal en RAPTOR (archivo "
+       "Bienestar_Digital_flujo.rap). En el código, una opción no válida muestra un aviso y vuelve al menú.")
 
 # ---------- 5 Desarrollo ----------
 t("5. Desarrollo del software", H1)
@@ -216,6 +217,10 @@ t("El sistema cumple los cuatro objetivos planteados: registra por categoría, c
 # ---------- 7 Relación con la asignatura ----------
 t("7. Relación con los contenidos de la asignatura", H1)
 tabla([["Contenido", "Dónde aparece en el proyecto"],
+       ["Resolución de problemas y entorno de programación", "Problema definido antes de programar; Python, "
+                                                            "terminal y GitHub como entorno de trabajo"],
+       ["Manejo de datos", "Entradas del usuario convertidas y validadas (enteros, fechas), guardado y lectura "
+                           "en JSON"],
        ["Algoritmos y diagramas de flujo", "Diagrama de flujo en RAPTOR y casos de uso previos al código"],
        ["Estructuras condicionales", "<font face='Courier'>nivel()</font>, validaciones y menú con "
                                     "<font face='Courier'>if/elif</font>"],
@@ -223,8 +228,8 @@ tabla([["Contenido", "Dónde aparece en el proyecto"],
                                   "recorridos con <font face='Courier'>for</font>"],
        ["Tuplas, listas y diccionarios", "Categorías (tupla), registros (lista) y minutos (diccionario)"],
        ["Funciones", "Reglas separadas en funciones pequeñas y reutilizables"],
-       ["Organización y herramientas", "Tres capas, pruebas automáticas, Python y VS Code, y control de "
-                                       "versiones en GitHub"]], [5, 11.5])
+       ["Organización y herramientas", "Tres capas, pruebas automáticas, Python y control de versiones "
+                                       "en GitHub"]], [5, 11.5])
 
 # ---------- 8 Reflexión ----------
 t("8. Reflexión sobre el impacto de la tecnología", H1)
@@ -266,12 +271,16 @@ t("El proyecto integra las estructuras vistas en las cuatro unidades en un progr
 
 # ---------- Referencias ----------
 t("Referencias", H1)
-t("Universidad Internacional del Ecuador. (2026). <i>Lógica de Programación: Unidad 4, Estructura de "
-  "datos y funciones</i> [Material del curso]. Plataforma Canvas.")
+t("Universidad Internacional del Ecuador. (2026). <i>Lógica de Programación</i> [Material del curso]. "
+  "Plataforma Canvas.")
 t("Python Software Foundation. (2026). <i>The Python tutorial</i>. https://docs.python.org/3/tutorial/")
 t("Carlisle, M. C., Wilson, T. A., Humphries, J. W., &amp; Hadfield, S. M. (2005). RAPTOR: A visual "
   "programming environment for teaching algorithmic problem solving. <i>ACM SIGCSE Bulletin, 37</i>(1), "
   "176–180.")
+
+t("Repositorio del proyecto", H1)
+t("El código, los diagramas, este documento, la presentación y el video están en GitHub:")
+t("<a href='https://github.com/dannybalarezoarias-crypto/bienestar-digital-logica' color='#1F4FD8'><u>https://github.com/dannybalarezoarias-crypto/bienestar-digital-logica</u></a>")
 
 
 def pie(c, doc):
