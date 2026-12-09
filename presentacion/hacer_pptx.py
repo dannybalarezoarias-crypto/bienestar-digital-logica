@@ -31,7 +31,7 @@ slide("El problema", ["Las pantallas ocupan buena parte del día y casi nadie sa
 slide("Diseño: casos de uso", img=D("casos_de_uso.png"))
 slide("Diseño: diagrama de flujo en RAPTOR", img=D("flujo_raptor.jpg"))
 slide("Arquitectura de tres capas", img=D("arquitectura.png"))
-slide("Estructuras aplicadas", ["Condicionales: clasificar el día", "Bucles: menú y reintento de entradas", "Tupla, lista y diccionario", "Funciones pequeñas y probadas"])
+slide("Estructuras aplicadas", ["Estructuras de decisión: if/elif con operadores relacionales", "Bucles: while con break en el menú; for para recorrer registros", "Tupla (inmutable), lista (mutable, append) y diccionario (key)", "Funciones reutilizables, con parámetros y valor por defecto"])
 slide("Demostración: registrar un día", img=os.path.join(AQUI, "vista_registro.png"))
 slide("Demostración: análisis y recomendaciones", img=os.path.join(AQUI, "vista_analisis.png"))
 slide("Pruebas automáticas", ["20 comprobaciones sobre la capa de lógica", "Validación, totales, niveles, tendencia y recomendaciones", "Resultado: todas las pruebas pasaron"])

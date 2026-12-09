@@ -44,7 +44,7 @@ def diapositiva(titulo, puntos=None, imagen=None, pie="Bienestar Digital · Proy
             y = texto_ajustado(d, p, f(ARIAL, 30), 95, y, 560 if imagen else 1100, (40, 40, 40)) + 14
     if imagen:
         g = Image.open(imagen).convert("RGB")
-        g.thumbnail((560 if puntos else 1120, 520))
+        g.thumbnail((560 if puntos else 1120, 440))
         im.paste(g, (W - g.width - 50 if puntos else (W - g.width) // 2, 150))
     d.text((60, H - 45), pie, font=f(ARIAL, 18), fill=GRIS)
     return im
@@ -57,11 +57,11 @@ def terminal(texto, titulo="Terminal — python3 app.py"):
     for i, c in enumerate([(255, 95, 86), (255, 189, 46), (39, 201, 63)]):
         d.ellipse([18 + i * 28, 14, 34 + i * 28, 30], fill=c)
     d.text((W // 2 - 150, 12), titulo, font=f(ARIAL, 18), fill=(190, 195, 210))
-    fuente = f(MONO, 21)
+    fuente = f(MONO, 20)
     y = 62
     for linea in texto.split("\n"):
         d.text((30, y), linea, font=fuente, fill=(220, 225, 235) if not linea.startswith(("Elige", "Fecha", "  ")) else (160, 230, 160))
-        y += 27
+        y += 25
     return im
 
 
@@ -96,9 +96,15 @@ def tramo(ini_txt, fin_txt, maxl=24):
 
 
 reg = "\n".join(l for l in salida if l)[:0]
-panel_registro = "\n".join(salida[1:34])
-panel_registro = "=== BIENESTAR DIGITAL ===\n1. Registrar un día  2. Historial  3. Análisis  4. Borrar  5. Salir\n" + "\n".join(
-    l for l in salida if l.startswith(("Elige una opción: 1", "Fecha", "  Redes", "  Videos", "  Juegos", "  Estudio", "  Mensaj", "  Otros", "✓")))[:900]
+lin = [l for l in salida if l.startswith(("Elige una opción: 1", "Fecha", "  Redes", "  Videos", "  Juegos", "  Estudio", "  Mensaj", "  Otros", "✓"))]
+cortado, vistos = [], 0
+for l in lin:
+    cortado.append(l)
+    if l.startswith("✓"):
+        vistos += 1
+        if vistos == 2:
+            break
+panel_registro = "=== BIENESTAR DIGITAL ===\n1. Registrar un día  2. Historial  3. Análisis  4. Borrar  5. Salir\n" + "\n".join(cortado)
 idx_abc = next(k for k, l in enumerate(salida) if "abc" in l)
 panel_validacion = "\n".join(salida[idx_abc - 3: idx_abc + 4])
 panel_hist = tramo("Fecha        Total", "2026-12-04")
@@ -116,8 +122,8 @@ ESCENAS = [
   "Este es el diagrama de flujo que hice en RAPTOR. Un bucle muestra el menú y lee la opción. Una cadena de decisiones lleva a registrar, ver el historial, ver el análisis o borrar. El bucle termina cuando el usuario elige la opción cinco."),
  (diapositiva("Arquitectura de tres capas", imagen=os.path.join(RAIZ, "diagramas", "arquitectura.png")),
   "El código está en tres capas. La presentación muestra y pide datos. La lógica contiene las reglas y no usa print ni input. Y los datos guardan la información en un archivo. Cada capa solo habla con la contigua."),
- (diapositiva("Estructuras aplicadas", ["Condicionales: clasificar el día en saludable, atención o excesivo", "Bucles: menú principal y reintento de entradas", "Tupla, lista y diccionario: categorías, registros y minutos", "Funciones pequeñas, fáciles de probar"]),
-  "Aplico condicionales para clasificar cada día, bucles para el menú y para repetir las preguntas, una tupla para las categorías, una lista para los registros, diccionarios para los minutos, y funciones pequeñas que se pueden probar por separado."),
+ (diapositiva("Estructuras aplicadas", ["Estructuras de decisión: if/elif con operadores relacionales para clasificar el día", "Bucles: while con break en el menú y for para recorrer registros", "Tupla (inmutable), lista (mutable, append) y diccionario (key)", "Funciones reutilizables, con parámetros y valor por defecto"]),
+  "Aplico estructuras de decisión con operadores relacionales para clasificar cada día. Uso un bucle while con break para el menú, y un for para recorrer los registros. Uso una tupla inmutable para las categorías, una lista mutable con append para los registros, y diccionarios identificados por key. Y funciones reutilizables, con parámetros y valores por defecto."),
  (terminal(panel_registro), "Ahora la demostración con datos de ejemplo. Elijo registrar un día, escribo la fecha y los minutos de cada categoría. El programa guarda y muestra el total, el ocio y el nivel del día."),
  (terminal(panel_validacion), "Si escribo algo inválido, como letras en lugar de minutos, el programa no falla: explica el error y vuelve a preguntar."),
  (terminal(panel_hist, "Terminal — Ver historial"), "En el historial veo cada día con su total, su ocio y su nivel. Aquí el segundo día fue excesivo."),
